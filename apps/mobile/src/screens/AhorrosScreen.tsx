@@ -259,7 +259,7 @@ export function AhorrosScreen({ onOpenMenu }: AhorrosScreenProps) {
         p_cuenta_id: cuentaRetiroId,
         p_categoria_id: cat?.id || null,
         p_monto: num,
-        p_moneda_cuenta: c.moneda,
+        p_moneda_original: c.moneda,
         p_fecha: new Date().toISOString(),
         p_descripcion: descRetiro.trim() || `Retiro de ahorro: ${selectedMeta.nombre}`,
       });
