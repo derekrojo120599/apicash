@@ -12,6 +12,7 @@ import {
   chooseBaseline,
   effectiveChannel,
   channelMismatch,
+  updateArgs,
 } from "./ota.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -212,6 +213,22 @@ test("--baseline without a value is rejected", () => {
   const result = runCli("status", "--baseline");
   assert.notEqual(result.status, 0);
   assert.ok(!result.stdout.includes("seguro para OTA"));
+});
+
+test("publish passes an EAS environment in non-interactive mode", () => {
+  const args = updateArgs({
+    branch: "production",
+    message: "fix mobile",
+    platform: "android",
+    environment: "production",
+  });
+
+  assert.deepEqual(args.slice(0, 2), ["eas-cli", "update"]);
+  assert.equal(args[args.indexOf("--branch") + 1], "production");
+  assert.equal(args[args.indexOf("--environment") + 1], "production");
+  assert.equal(args[args.indexOf("--message") + 1], "fix mobile");
+  assert.equal(args[args.indexOf("--platform") + 1], "android");
+  assert.ok(args.includes("--non-interactive"));
 });
 
 test("status reports the recorded baseline and the OTA verdict", () => {

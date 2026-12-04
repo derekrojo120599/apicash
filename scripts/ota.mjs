@@ -7,7 +7,7 @@
  *
  *   node scripts/ota.mjs status
  *   node scripts/ota.mjs check  [--baseline <ref>]
- *   node scripts/ota.mjs publish -m "message" [--baseline <ref>] [--branch <name>] [--force]
+ *   node scripts/ota.mjs publish -m "message" [--baseline <ref>] [--branch <name>] [--environment <name>] [--force]
  *   node scripts/ota.mjs mark-apk [--ref <ref>] [--channel <name>] [--note "texto"]
  *
  * Baseline = the binary users already have. It is resolved in this order:
@@ -270,6 +270,22 @@ function report(surface, appJson, baseline) {
   return { channel: currentChannel, verdict: "js", reasons: [] };
 }
 
+export function updateArgs({ branch, message, platform, environment }) {
+  return [
+    "eas-cli",
+    "update",
+    "--branch",
+    branch,
+    "--environment",
+    environment,
+    "--message",
+    message,
+    "--platform",
+    platform,
+    "--non-interactive",
+  ];
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const command = args._[0] ?? "status";
@@ -368,6 +384,8 @@ function main() {
 
     const branch = typeof args.branch === "string" ? args.branch : channel;
     const platform = typeof args.platform === "string" ? args.platform : "android";
+    const environment =
+      typeof args.environment === "string" ? args.environment : channel;
 
     if (!process.env.EXPO_TOKEN && !args.force) {
       console.error("\nBloqueado: EXPO_TOKEN no está definido.");
@@ -376,10 +394,12 @@ function main() {
       process.exit(1);
     }
 
-    console.log(`\nPublicando OTA en branch "${branch}" (platform: ${platform})...`);
+    console.log(
+      `\nPublicando OTA en branch "${branch}" (environment: ${environment}, platform: ${platform})...`
+    );
     const result = spawnSync(
       "npx",
-      ["eas-cli", "update", "--branch", branch, "--message", message, "--platform", platform, "--non-interactive"],
+      updateArgs({ branch, message, platform, environment }),
       { cwd: join(ROOT, MOBILE_DIR), stdio: "inherit" }
     );
     process.exit(result.status ?? 1);
