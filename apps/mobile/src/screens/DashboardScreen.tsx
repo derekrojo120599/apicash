@@ -613,12 +613,6 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
   },
-  watermarkArdilla: {
-    position: 'absolute',
-    right: -10,
-    bottom: -15,
-    opacity: 0.18,
-  },
   chekeaCardTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',

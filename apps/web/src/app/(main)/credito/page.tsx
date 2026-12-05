@@ -28,7 +28,6 @@ import {
   type CuotaCompraBase,
   type Moneda
 } from '@apicash/shared'
-import { ArdillaMascot } from '@/components/ArdillaMascot'
 
 export const dynamic = 'force-dynamic'
 
@@ -283,7 +282,6 @@ export default function CreditoPage() {
             <div className="p-8 text-center text-slate-400">Cargando compras a cuotas...</div>
           ) : !compras || compras.length === 0 ? (
             <div className="bg-white dark:bg-slate-900 p-12 rounded-3xl border border-slate-200 dark:border-slate-800 text-center flex flex-col items-center">
-              <ArdillaMascot mood="saving" size={80} className="mb-3" />
               <h3 className="font-bold text-slate-800 dark:text-slate-200 text-base">Sin compras a cuotas</h3>
               <p className="text-slate-400 text-sm mt-1 max-w-sm">
                 Registra tus compras financiadas para proyectar el cronograma y no retrasarte en las cuotas.
